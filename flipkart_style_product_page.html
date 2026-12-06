@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Shop</title>
+  <style>
+    :root {
+      --blue: #2874f0;
+      --yellow: #ffe500;
+      --green: #388e3c;
+      --text: #212121;
+      --muted: #878787;
+      --line: #eee;
+      --bg: #f1f3f6
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text)
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    .topbar {
+      height: 58px;
+      background: var(--blue);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 0 max(16px, calc((100% - 1180px)/2));
+      position: sticky;
+      top: 0;
+      z-index: 10
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      font-style: italic;
+      white-space: nowrap
+    }
+
+    .brand small {
+      display: block;
+      font-size: 10px;
+      font-style: italic;
+      font-weight: 400;
+      color: #ffeb3b
+    }
+
+    .search {
+      flex: 1;
+      max-width: 560px;
+      background: #fff;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px
+    }
+
+    .search input {
+      border: 0;
+      outline: 0;
+      width: 100%;
+      height: 36px;
+      font-size: 14px
+    }
+
+    .search span {
+      color: var(--blue)
+    }
+
+    .top-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 12px auto;
+      background: #fff;
+      box-shadow: 0 1px 3px #ddd
+    }
+
+    .breadcrumb {
+      padding: 14px 20px;
+      color: var(--muted);
+      font-size: 12px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .product {
+      display: grid;
+      grid-template-columns: minmax(300px, 43%) 1fr;
+      gap: 24px;
+      padding: 20px
+    }
+
+    .gallery-col {
+      min-width: 0
+    }
+
+    .gallery {
+      position: sticky;
+      top: 75px
+    }
+
+    .gallery-main {
+      height: 430px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #fff;
+      overflow: hidden
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain
+    }
+
+    .no-image {
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: #fff;
+      box-shadow: 0 1px 5px #bbb;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 22px
+    }
+
+    .arrow.prev {
+      left: 10px
+    }
+
+    .arrow.next {
+      right: 10px
+    }
+
+    .thumbnails {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 12px 0
+    }
+
+    .thumb {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      border: 1px solid #ddd;
+      background: #fff;
+      padding: 3px
+    }
+
+    .thumb.active {
+      border: 2px solid var(--blue)
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain
+    }
+
+    .buy-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .buy-actions button {
+      border: 0;
+      padding: 15px 8px;
+      font-weight: 700;
+      color: white;
+      border-radius: 2px
+    }
+
+    .add-cart {
+      background: #ff9f00
+    }
+
+    .buy-now {
+      background: #fb641b
+    }
+
+    .info {
+      min-width: 0
+    }
+
+    .small-crumb {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.35;
+      margin: 0 0 8px
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 12px
+    }
+
+    .rating-line {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      margin-bottom: 13px
+    }
+
+    .rating-pill {
+      background: var(--green);
+      color: #fff;
+      border-radius: 3px;
+      padding: 4px 7px;
+      font-weight: 700
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .assured {
+      font-weight: 700;
+      color: #172b57
+    }
+
+    .price {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 10px 0 3px
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-size: 16px;
+      margin-left: 10px;
+      font-weight: 400
+    }
+
+    .discount {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      margin-left: 10px
+    }
+
+    .tax {
+      font-size: 12px;
+      color: var(--green);
+      margin-bottom: 18px
+    }
+
+    .offer {
+      font-size: 14px;
+      margin: 9px 0
+    }
+
+    .offer b {
+      color: #222
+    }
+
+    .section {
+      border-top: 8px solid var(--bg);
+      padding: 20px
+    }
+
+    .section h2 {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0 0 18px
+    }
+
+    .delivery {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      margin: 16px 0
+    }
+
+    .delivery input {
+      border: 0;
+      border-bottom: 2px solid var(--blue);
+      padding: 8px;
+      width: 125px;
+      outline: none
+    }
+
+    .delivery button {
+      background: none;
+      border: 0;
+      color: var(--blue);
+      font-weight: 700
+    }
+
+    .assurance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0
+    }
+
+    .assurance {
+      font-size: 13px;
+      color: #555;
+      display: flex;
+      gap: 9px;
+      align-items: center
+    }
+
+    .assurance strong {
+      display: block;
+      color: #222;
+      margin-bottom: 4px
+    }
+
+    .assurance .symbol {
+      font-size: 24px
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 12px;
+      font-size: 14px;
+      margin: 10px 0
+    }
+
+    .highlights b {
+      color: #555;
+      font-weight: 500
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px
+    }
+
+    .spec-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top
+    }
+
+    .spec-table td:first-child {
+      color: var(--muted);
+      width: 38%
+    }
+
+    .rating-summary {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 25px;
+      align-items: center
+    }
+
+    .big-rating {
+      font-size: 38px;
+      font-weight: 600
+    }
+
+    .big-rating span {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 400;
+      display: block;
+      margin-top: 5px
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 24px 1fr 42px;
+      gap: 10px;
+      align-items: center;
+      margin: 7px 0;
+      font-size: 12px;
+      color: #555
+    }
+
+    .bar {
+      height: 7px;
+      background: #eee;
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      border-radius: 8px
+    }
+
+    .review {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      font-size: 13px
+    }
+
+    .review-title {
+      font-weight: 700;
+      margin: 9px 0 5px;
+      font-size: 14px
+    }
+
+    .review p {
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 5px 0;
+      color: #444
+    }
+
+    .review-meta {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 9px
+    }
+
+    .review-photo {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      margin: 8px 7px 0 0
+    }
+
+    .seller {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+      font-size: 14px
+    }
+
+    .seller b {
+      color: var(--blue)
+    }
+
+    .footer {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      background: #172337
+    }
+
+    @media(max-width:760px) {
+      .topbar {
+        gap: 12px;
+        padding: 0 12px
+      }
+
+      .brand {
+        font-size: 18px
+      }
+
+      .top-link {
+        font-size: 13px
+      }
+
+      .page {
+        margin: 0
+      }
+
+      .product {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 16px
+      }
+
+      .gallery {
+        position: relative;
+        top: auto
+      }
+
+      .gallery-main {
+        height: min(92vw, 420px)
+      }
+
+      .breadcrumb {
+        padding: 10px 12px
+      }
+
+      .assurance-grid {
+        gap: 7px
+      }
+
+      .assurance {
+        font-size: 11px;
+        align-items: flex-start
+      }
+
+      .assurance .symbol {
+        font-size: 19px
+      }
+
+      .section {
+        padding: 16px 13px
+      }
+
+      .rating-summary {
+        grid-template-columns: 115px 1fr;
+        gap: 12px
+      }
+
+      .big-rating {
+        font-size: 30px
+      }
+
+      .buy-actions button {
+        padding: 14px 5px;
+        font-size: 13px
+      }
+    }
+
+    @media(max-width:420px) {
+      .top-link.login {
+        display: none
+      }
+
+      .search input {
+        font-size: 12px
+      }
+
+      .assurance-grid {
+        grid-template-columns: 1fr
+      }
+
+      .highlights {
+        grid-template-columns: 110px 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">shop<span style="color:#ffeb3b">.</span><small>Explore Plus</small></div>
+    <label class="search"><input type="search" placeholder="Search for products, brands and more"><span>⌕</span></label>
+    <a class="top-link login" href="#">Login</a>
+    <a class="top-link" href="#">Become a Seller</a>
+    <a class="top-link" href="#">More</a>
+    <a class="top-link" href="#">🛒 Cart</a>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumb">Home　›　Fashion　›　Gifts　›　Product details</div>
+    <section class="product">
+      <div class="gallery-col">
+        <div class="gallery">
+          <div class="gallery-main" id="galleryMain">
+            <div class="no-image">Product image will appear here.<br>Put your image files in the <b>images</b>
+              folder<br>and add their paths in the JavaScript array.</div>
+          </div>
+          <button class="arrow prev" id="prev" aria-label="Previous image">‹</button>
+          <button class="arrow next" id="next" aria-label="Next image">›</button>
+          <div class="thumbnails" id="thumbnails"></div>
+        </div>
+        <div class="buy-actions">
+          <button class="add-cart" onclick="alert('Added to cart!')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="alert('Continue to buy')">⚡ BUY NOW</button>
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="small-crumb">Special price</div>
+        <h1>100% Loyal Boy with 10 Years Warranty</h1>
+        <p class="subtitle">Facilities - All Rounder 😊🎀</p>
+        <div class="rating-line">
+          <span class="rating-pill">4.9 ★</span>
+          <b>12,532 Ratings</b><span class="muted">and</span><b>7,891 Reviews</b>
+          <span class="assured">🛡 Assured</span>
+        </div>
+        <div class="muted" style="font-size:13px">#1 Best Seller in Boyfriend Category</div>
+        <div class="price">₹1,31,999 <span class="old-price">₹1,41,999</span><span class="discount">7% off</span></div>
+        <div class="tax"> inclusive of all taxes</div>
+        <div class="offer">🎁 <b>Special Price</b> Get extra ₹10,000 off (price inclusive of discount)</div>
+        <div class="offer">💳 <b>Bank Offer</b> 5% cashback on selected bank cards</div>
+        <div class="offer">📦 <b>Protect Promise</b> ₹149 optional protection fee</div>
+
+        <div class="delivery">
+          <b>Delivery</b>
+          <input type="text" placeholder="Enter PIN code" maxlength="6">
+          <button onclick="alert('Enter a valid PIN code to check delivery')">Check</button>
+        </div>
+        <div class="muted" style="font-size:12px">Delivery estimate and availability depend on your location.</div>
+
+        <div class="assurance-grid">
+          <div class="assurance"><span class="symbol">♧</span>
+            <div><strong>10 Years Warranty</strong>100% Loyalty Guaranteed</div>
+          </div>
+          <div class="assurance"><span class="symbol">🏅</span>
+            <div><strong>Genuine Product</strong>Certified Boyfriend Material</div>
+          </div>
+          <div class="assurance"><span class="symbol">⟳</span>
+            <div><strong>10 Days Replacement</strong>No Questions Asked*</div>
+          </div>
+        </div>
+        <h3 style="font-size:16px;font-weight:500">Product Highlights</h3>
+        <div class="highlights"><b>Personality</b><span>All-rounder</span></div>
+        <div class="highlights"><b>Loyalty</b><span>100% guaranteed</span></div>
+        <div class="highlights"><b>Warranty</b><span>10 years</span></div>
+        <div class="highlights"><b>Care</b><span>Handle with love</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Product Description</h2>
+      <p style="font-size:14px;line-height:1.7;color:#555;margin:0">A premium all-rounder with loyalty, care and good
+        vibes included. Designed for everyday companionship, thoughtful gestures and unlimited support. Handle with care
+        and keep away from unnecessary drama.</p>
+    </section>
+
+    <section class="section">
+      <h2>Specifications</h2>
+      <table class="spec-table">
+        <tr>
+          <td>General</td>
+          <td><b>Details</b></td>
+        </tr>
+        <tr>
+          <td>Product Type</td>
+          <td>Premium Boyfriend</td>
+        </tr>
+        <tr>
+          <td>Warranty</td>
+          <td>10 Years</td>
+        </tr>
+        <tr>
+          <td>Replacement</td>
+          <td>10 Days</td>
+        </tr>
+        <tr>
+          <td>Special Feature</td>
+          <td>All Rounder</td>
+        </tr>
+        <tr>
+          <td>Model</td>
+          <td>Loyal Edition 2026</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="section" id="reviews">
+      <h2>Ratings & Reviews</h2>
+      <div class="rating-summary">
+        <div class="big-rating">4.9 ★<span>12,532 ratings<br>7,891 reviews</span></div>
+        <div>
+          <div class="bar-row"><span>5 ★</span>
+            <div class="bar"><i style="width:94%"></i></div><span>94%</span>
+          </div>
+          <div class="bar-row"><span>4 ★</span>
+            <div class="bar"><i style="width:4%"></i></div><span>4%</span>
+          </div>
+          <div class="bar-row"><span>3 ★</span>
+            <div class="bar"><i style="width:1%"></i></div><span>1%</span>
+          </div>
+          <div class="bar-row"><span>2 ★</span>
+            <div class="bar"><i style="width:.5%"></i></div><span>0.5%</span>
+          </div>
+          <div class="bar-row"><span>1 ★</span>
+            <div class="bar"><i style="width:.5%"></i></div><span>0.5%</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="review">
+        <div class="review-head"><span class="rating-pill">5 ★</span><b>Absolutely worth it!</b></div>
+        <div class="review-title">Best all-rounder ever ❤️</div>
+        <p>Very caring, supportive and loyal. Comes with excellent listening skills and unlimited patience. Would
+          definitely recommend!</p>
+        <div class="review-meta">Verified Purchase　•　Customer review</div>
+      </article>
+      <article class="review">
+        <div class="review-head"><span class="rating-pill">5 ★</span><b>Excellent product</b></div>
+        <div class="review-title">10/10 experience</div>
+        <p>Good quality, great personality and always there when needed. Packaging was also lovely.</p>
+        <div class="review-meta">Verified Purchase　•　Customer review</div>
+      </article>
+      <article class="review">
+        <div class="review-head"><span class="rating-pill">4 ★</span><b>Really good</b></div>
+        <div class="review-title">A few minor issues, but great overall</div>
+        <p>Sometimes forgets where things are, but makes up for it with kindness and humour.</p>
+        <div class="review-meta">Verified Purchase　•　Customer review</div>
+      </article>
+      <article class="review">
+        <div class="review-head"><span class="rating-pill">5 ★</span><b>Highly recommended</b></div>
+        <div class="review-title">Premium quality 💗</div>
+        <p>Exactly as described. Loyal, thoughtful and an amazing companion.</p>
+        <div class="review-meta">Verified Purchase　•　Customer review</div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Seller Information</h2>
+      <div class="seller">
+        <div><b>LOVE & CARE STORE</b>
+          <p class="muted" style="margin:6px 0">4.8 ★ Seller rating</p>
+        </div><span class="muted">100% genuine vibes</span>
+      </div>
+    </section>
+    <footer class="footer">About　 Help　 Terms　 Privacy　 © 2026 Shop Demo</footer>
+  </main>
+
+  <script>
+    /*
+      ADD YOUR IMAGES HERE — NOT THROUGH THE WEBPAGE.
+    
+      1. Create a folder named "images" beside this HTML file.
+      2. Put your pictures inside that folder.
+      3. Add each image path below, separated by commas.
+    
+      Example:
+      const productImages = [
+        "images/boy-front.jpg",
+        "images/boy-side.jpg",
+        "images/boy-back.jpg"
+      ];
+    */
+    const productImages = [
+      "image1.jpeg",
+      "image2.jpeg",
+      "image3.jpg"
+    ];
+
+    let activeImage = 0;
+    const main = document.getElementById("galleryMain");
+    const thumbs = document.getElementById("thumbnails");
+
+    function showImage(index) {
+      if (!productImages.length) return;
+      activeImage = (index + productImages.length) % productImages.length;
+      main.innerHTML = "";
+      const image = document.createElement("img");
+      image.src = productImages[activeImage];
+      image.alt = "Product image " + (activeImage + 1);
+      image.onerror = () => {
+        main.innerHTML = '<div class="no-image">Could not load this image.<br>Check the file name and images folder path in productImages.</div>';
+      };
+      main.appendChild(image);
+      [...thumbs.children].forEach((thumb, i) => thumb.classList.toggle("active", i === activeImage));
+    }
+    function buildGallery() {
+      thumbs.innerHTML = "";
+      if (!productImages.length) {
+        main.innerHTML = '<div class="no-image">No product pictures added yet.<br>Open the code and add image paths in the <b>productImages</b> array.</div>';
+        document.getElementById("prev").style.display = "none";
+        document.getElementById("next").style.display = "none";
+        return;
+      }
+      productImages.forEach((src, index) => {
+        const button = document.createElement("button");
+        button.className = "thumb";
+        button.type = "button";
+        button.innerHTML = `<img src="${src}" alt="Thumbnail ${index + 1}">`;
+        button.addEventListener("click", () => showImage(index));
+        thumbs.appendChild(button);
+      });
+      document.getElementById("prev").style.display = productImages.length > 1 ? "block" : "none";
+      document.getElementById("next").style.display = productImages.length > 1 ? "block" : "none";
+      showImage(0);
+    }
+    document.getElementById("prev").addEventListener("click", () => showImage(activeImage - 1));
+    document.getElementById("next").addEventListener("click", () => showImage(activeImage + 1));
+    buildGallery();
+  </script>
+</body>
+
+</html>
